@@ -4,7 +4,7 @@ composer.lock
 .vscode/
 .phpunit.cache/
 coverage/
-var/
+/var/
 *.log
 .DS_Store
 .clineignore
