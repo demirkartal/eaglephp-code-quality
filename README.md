@@ -88,14 +88,17 @@ Rules **not** enabled (conflict with native-type / PHPStan policy): `phpdoc_add_
 
 After `composer update`, run `composer format` in consumer repos — PHPDoc diffs (`T[]` → `array<T>` / `list<T>`) are expected.
 
-Example `composer.json` scripts:
+Example `composer.json` scripts (shared names — use the same in every PHP package):
 
 ```json
 {
   "scripts": {
     "format": "pint --config vendor/demirkartal/eaglephp-code-quality/pint.json",
     "format:check": "pint --config vendor/demirkartal/eaglephp-code-quality/pint.json --test",
-    "phpstan": "phpstan analyse --memory-limit=512M"
+    "phpstan": "phpstan analyse --memory-limit=512M",
+    "check": ["@format:check", "@phpstan"],
+    "test": "phpunit",
+    "check:all": ["@check", "@test"]
   }
 }
 ```

@@ -55,6 +55,11 @@
       "@analyse",
       "@analyse:rules-smoke",
       "@analyse:unchecked-merge"
+    ],
+    "test": "@php -r \"fwrite(STDOUT, 'No unit tests in this package' . PHP_EOL);\"",
+    "check:all": [
+      "@check",
+      "@test"
     ]
   },
   "minimum-stability": "stable",
