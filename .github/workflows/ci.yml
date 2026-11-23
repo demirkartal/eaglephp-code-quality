@@ -31,20 +31,9 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
 
-      - name: Validate Composer metadata
-        run: composer validate --strict
-
-      - name: Check Pint config
-        run: composer format:check
-
-      - name: Run Pint PHPDoc rules smoke test
-        run: composer format:rules-smoke
-
-      - name: Audit Pint rules coverage
-        run: composer audit:pint
-
-      - name: Run PHPStan integration fixture
-        run: composer analyse
-
-      - name: Run PHPStan level rules smoke test
-        run: composer analyse:rules-smoke
+      # `composer check` is the single source of truth: composer validate --strict,
+      # Pint, audit:pint, PHPStan over the package, and every rule/wiring smoke test
+      # (new.static, uncheckedExceptionClasses merge, next profile, extension wiring).
+      # A new check goes into composer.json only — never into a second list here.
+      - name: Run package checks
+        run: composer check

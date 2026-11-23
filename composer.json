@@ -24,13 +24,13 @@
   },
   "require": {
     "php": "^8.4 || ^8.5",
-    "laravel/pint": "^1.30",
+    "laravel/pint": "^1.32",
     "phpstan/extension-installer": "^1.4",
-    "phpstan/phpstan": "^2.2",
+    "phpstan/phpstan": "^2.3",
     "phpstan/phpstan-deprecation-rules": "^2.0",
-    "phpstan/phpstan-phpunit": "^2.0",
-    "phpstan/phpstan-strict-rules": "^2.0",
-    "tomasvotruba/type-coverage": "^2.3"
+    "phpstan/phpstan-phpunit": "^2.1",
+    "phpstan/phpstan-strict-rules": "^2.1",
+    "tomasvotruba/type-coverage": "^2.5"
   },
   "extra": {
     "phpstan": {
@@ -41,6 +41,8 @@
   },
   "scripts": {
     "analyse": "phpstan analyse -c tests/phpstan.neon --no-progress --error-format=table",
+    "analyse:extension-wiring": "php tests/assert-extension-wiring.php",
+    "analyse:next-profile": "php tests/assert-phpstan-next-profile.php",
     "analyse:rules-smoke": "php tests/assert-new-static-rule.php",
     "analyse:unchecked-merge": "php tests/assert-unchecked-exception-merge.php",
     "audit:pint": "php scripts/audit-pint-rules.php",
@@ -53,6 +55,8 @@
       "@format:rules-smoke",
       "@audit:pint",
       "@analyse",
+      "@analyse:extension-wiring",
+      "@analyse:next-profile",
       "@analyse:rules-smoke",
       "@analyse:unchecked-merge"
     ],

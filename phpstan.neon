@@ -6,10 +6,11 @@ parameters:
   customRulesetUsed: true
   phpVersion: 80400
 
-  # Enforce 100% strict type coverage across codebase
+  # Enforce 100% strict type coverage across codebase.
+  # `declare` coverage was removed from type-coverage 2.5 (deprecated no-op);
+  # `declare(strict_types=1)` is enforced by Pint's `declare_strict_types` fixer instead.
   type_coverage:
     constant: 100
-    declare: 100
     param_type: 100
     property_type: 100
     return_type: 100

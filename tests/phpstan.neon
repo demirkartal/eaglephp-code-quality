@@ -2,5 +2,13 @@ includes:
   - ../phpstan.neon
 
 parameters:
+  # Analyse every PHP file of the package except the fixtures that belong to a
+  # different tool (deliberate PHPStan violations, Pint golden shape, PHP 8.5 probe).
   paths:
-    - fixtures/Valid.php
+    - .
+    - ../scripts
+  excludePaths:
+    - fixtures/NewStaticProbe.php
+    - fixtures/UncheckedMergeProbe.php
+    - fixtures/NextOnlyProbe.php
+    - fixtures/PintPhpdocProbe.php

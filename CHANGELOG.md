@@ -5,6 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-23
+
+### Added
+
+- `composer analyse:next-profile` — proves the PHP 8.5 forward profile: an 8.5-only probe (`array_first()`)
+  passes under `phpstan-next.neon` and is rejected as unknown by the PHP 8.4 control config, and the profile
+  is asserted to have no `includes` (the v1.0.1 regression).
+- `composer analyse:extension-wiring` — asserts the consumer auto-wire contract in text form
+  (`extra.phpstan.includes`, both `phar://phpstan.phar/conf/…` includes, `customRulesetUsed: true`,
+  no `level:`, no `declare:`).
+- PHPStan now analyses the package itself: `tests/phpstan.neon` covers `tests/` and `scripts/`, with
+  `excludePaths` for the fixtures that belong to another tool (deliberate violations, Pint golden shape,
+  PHP 8.5 probe).
+
+### Changed
+
+- Tool generation raised to what is actually tested: `phpstan/phpstan ^2.3`, `phpstan-strict-rules ^2.1`,
+  `phpstan-phpunit ^2.1`, `tomasvotruba/type-coverage ^2.5`, `laravel/pint ^1.32`. Consumers resolve
+  PHPStan 2.3 / strict-rules 2.1 on `composer update` — `^2.3` was already the transitive floor of
+  strict-rules 2.1.1, so the declared `^2.2` was no longer reachable.
+- CI runs `composer check` as a single step instead of a hand-kept command list, so
+  `analyse:unchecked-merge` (and every future check) is enforced on PRs.
+- README: refreshed core-stack versions, documented that Type Perfect ships **inside**
+  `tomasvotruba/type-coverage`, that the level stays pinned to `config.level10.neon` (not `levelmax`),
+  and that CI runs `composer check`.
+- Verified against a downstream consumer (457 analysed files) on the new generation: Pint stays green, while
+  PHPStan 2.3 / bleedingEdge / phpstan-phpunit 2.1 report findings that 2.2 did not — `assign.unused`,
+  `assign.redundant`, `assign.overwritten`, `variable.unused`, `notIdentical.alwaysTrue`,
+  `booleanNot.exprNotBoolean`, `foreach.valueOverwrite`, `staticMethod.impossibleType`, `phpunit.assertEmpty`.
+  This package adds no rule of its own (1.2.0 stays a minor): those are real issues the newer tool surfaces, so
+  expect to fix or baseline those identifiers after `composer update`.
+- `AGENTS.md`: release policy (a rule **we** add that fails a consumer build is a major; a tool-generation
+  raise is a minor) and the no-`composer.lock` policy are now written down.
+
+### Removed
+
+- `type_coverage.declare: 100` — deprecated no-op since type-coverage 2.5, where it aborts the PHPStan run.
+  `declare(strict_types=1)` is still enforced by Pint's `declare_strict_types` fixer, so no analysis
+  coverage is lost.
+
 ## [1.1.0] - 2026-09-20
 
 ### Added
@@ -65,6 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Composer `phpstan-extension` registration via `phpstan/extension-installer`.
 - CI workflow: Composer validate, PHPStan integration fixture, Pint config check (PHP 8.4 and 8.5).
 
+[1.2.0]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.2.0
 [1.1.0]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.1.0
 [1.0.5]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.0.5
 [1.0.4]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.0.4

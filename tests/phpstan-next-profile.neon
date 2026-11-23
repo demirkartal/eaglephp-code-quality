@@ -1,0 +1,7 @@
+includes:
+  - ../phpstan.neon
+  - ../phpstan-next.neon
+
+parameters:
+  paths:
+    - fixtures/NextOnlyProbe.php

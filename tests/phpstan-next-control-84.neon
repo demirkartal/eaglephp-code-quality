@@ -1,0 +1,7 @@
+includes:
+  - ../phpstan.neon
+
+parameters:
+  # Control run: same fixture, PHP 8.4 target — `array_first()` must be unknown here.
+  paths:
+    - fixtures/NextOnlyProbe.php

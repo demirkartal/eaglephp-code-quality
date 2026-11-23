@@ -66,6 +66,10 @@ includes:
 ./vendor/bin/phpstan analyse -c phpstan.next.neon
 ```
 
+This package proves the profile itself with `composer analyse:next-profile`: an 8.5-only probe (`array_first()`)
+must pass under `phpstan-next.neon` and must be rejected as unknown by the PHP 8.4 control config, so a dropped
+or re-included profile fails here first.
+
 ### Laravel Pint
 
 Pint is **not** auto-wired; pass the shared config explicitly:
@@ -107,6 +111,8 @@ Example `composer.json` scripts (shared names — use the same in every PHP pack
 
 - **PHPStan Level 10** — strict static analysis for PHP `^8.4 || ^8.5` (lowest target: `80400`).
 - **100% type coverage** — native types enforced for constants, properties, parameters, and return types.
+  `declare(strict_types=1)` is enforced by Pint's `declare_strict_types` fixer (type-coverage dropped its
+  `declare` counter in 2.5 — the parameter is a deprecated no-op there).
 - **Type Perfect rules** — disallows `empty()` / `isset()` on objects and parameter type removal in child classes.
 - **Auto-wired PHPStan extensions** — via `phpstan/extension-installer` on `composer install`.
 - **Unified Pint profile** — `per` preset (PER > PSR-12), modern PHPDoc types, strict imports
@@ -116,15 +122,19 @@ Example `composer.json` scripts (shared names — use the same in every PHP pack
 | Tool | Constraint | Resolves to (stable) |
 | ------ | ------------ | --------------------- |
 | PHP | `^8.4 \|\| ^8.5` | — |
-| PHPStan | `^2.2` | 2.2.x (e.g. 2.2.14) |
-| Laravel Pint | `^1.30` | 1.30.x+ (e.g. 1.32.1) |
+| PHPStan | `^2.3` | 2.3.x (e.g. 2.3.7) |
+| Laravel Pint | `^1.32` | 1.32.x+ (e.g. 1.32.3) |
 | extension-installer | `^1.4` | 1.4.x |
-| phpstan-strict-rules | `^2.0` | 2.0.x |
-| phpstan-phpunit | `^2.0` | 2.0.x |
+| phpstan-strict-rules | `^2.1` | 2.1.x (e.g. 2.1.1) |
+| phpstan-phpunit | `^2.1` | 2.1.x (e.g. 2.1.2) |
 | phpstan-deprecation-rules | `^2.0` | 2.0.x |
-| type-coverage | `^2.3` | 2.3.x |
+| type-coverage | `^2.5` | 2.5.x (e.g. 2.5.1) |
 
 Active config: [`phpstan.neon`](phpstan.neon) — `bleedingEdge`, `config.level10.neon`, `phpVersion: 80400`.
+
+The level is pinned to 10 on purpose: `config.levelmax.neon` only delegates to `level10` today and would raise
+the level silently whenever PHPStan adds a new one. CI runs `composer check`, so every rule/wiring smoke test
+below is enforced on both PHP 8.4 and 8.5.
 
 ## Alignment with PHPStan “Want to go further?”
 
@@ -172,7 +182,7 @@ Level **10** does not replace level 9: it also treats *missing* types as `mixed`
 | `phpstan-phpunit` | Test case inference, mock returns, assertion narrowing |
 | `phpstan-deprecation-rules` | Deprecated classes, methods, and functions |
 | `type-coverage` | 100% native type coverage (`tomasvotruba/type-coverage`) |
-| `type-perfect` | Narrowing rules: no `empty()`/`isset()` on objects, no param type removal |
+| `type-perfect` | Narrowing rules: no `empty()`/`isset()` on objects, no param type removal — bundled **inside** `tomasvotruba/type-coverage`, there is no separate package to require |
 
 ## Strict analysis parameters
 
@@ -181,7 +191,7 @@ These flags extend beyond Level 10:
 | Parameter | Purpose |
 | ----------- | --------- |
 | `customRulesetUsed` | `true` — required when the base ruleset is loaded via extension-installer (PHPStan 2.x); paired with `config.level10.neon` to register built-in level rules |
-| **Type coverage (`100%`)** | `constant`, `declare`, `param_type`, `property_type`, `return_type` |
+| **Type coverage (`100%`)** | `constant`, `param_type`, `property_type`, `return_type` — the `declare` counter was removed in type-coverage 2.5 (Pint owns strict types) |
 | **Type Perfect** | `no_empty_on_object`, `no_isset_on_object`, `no_param_type_removal` |
 | `checkArgumentsPassedByReference` | Types of variables passed by reference |
 | `checkBenevolentUnionTypes` | No lenient union assumptions; explicit narrowing required |
