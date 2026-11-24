@@ -1,4 +1,4 @@
-# >>> demirkartal/standards v1.3 (.gitignore)
+# >>> demirkartal/standards v1.4 (.gitignore)
 # Universal defaults (every package) — keep identical.
 node_modules/
 *.log
@@ -11,8 +11,9 @@ desktop.ini
 .clinerules/
 .clineignore
 .cline/
+# <<< demirkartal/standards
 
-# eaglephp* (Composer) package defaults — keep identical within the family.
+# Composer & PHP tooling
 /vendor/
 /composer.phar
 /composer.lock
@@ -26,6 +27,5 @@ desktop.ini
 /.pint.cache
 /.php-cs-fixer.cache
 /var/
-# <<< demirkartal/standards
 
 .idea/
