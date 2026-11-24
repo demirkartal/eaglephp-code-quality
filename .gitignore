@@ -1,6 +1,4 @@
-# demirkartal/gitignore v1.0
-# Keep this file in sync with the other Demirkartal packages.
-
+# >>> demirkartal/standards v1.1 (.gitignore) — managed by scripts/tools/repo-standards.mjs; edit only below the END line
 # Universal defaults (every package) — keep identical.
 node_modules/
 *.log
@@ -27,6 +25,6 @@ desktop.ini
 /.pint.cache
 /.php-cs-fixer.cache
 /var/
+# <<< demirkartal/standards
 
-# Package-specific
 /composer.lock
