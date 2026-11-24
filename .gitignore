@@ -1,17 +1,6 @@
-vendor/
-composer.lock
 .idea/
-.vscode/
-.phpunit.cache/
-coverage/
-/var/
-*.log
-.DS_Store
-.clineignore
-.clinerules/
-.cline/
 
-# >>> demirkartal/standards v1.1 (.gitignore)
+# >>> demirkartal/standards v1.2 (.gitignore)
 # Universal defaults (every package) — keep identical.
 node_modules/
 *.log
