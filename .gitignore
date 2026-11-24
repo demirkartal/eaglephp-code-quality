@@ -13,7 +13,6 @@ desktop.ini
 .cline/
 # <<< demirkartal/standards
 
-# Composer & PHP tooling
 /vendor/
 /composer.phar
 /composer.lock
