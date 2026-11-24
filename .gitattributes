@@ -1,3 +1,12 @@
+# >>> demirkartal/standards v1.3 (.gitattributes)
+# Canonical text rules (identical across Demirkartal packages) — keep this block first and identical.
+* text=auto eol=lf
+*.php diff=php
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# <<< demirkartal/standards
+
 /.github/       export-ignore
 /.gitignore     export-ignore
 /.gitattributes export-ignore
@@ -5,12 +14,3 @@
 /AGENTS.md      export-ignore
 /scripts/       export-ignore
 /tests/         export-ignore
-
-# >>> demirkartal/standards v1.2 (.gitattributes)
-# Canonical text rules (identical across Demirkartal packages) — keep this block identical.
-* text=auto eol=lf
-*.php diff=php
-*.bat text eol=crlf
-*.cmd text eol=crlf
-*.ps1 text eol=crlf
-# <<< demirkartal/standards

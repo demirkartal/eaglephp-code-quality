@@ -1,6 +1,4 @@
-.idea/
-
-# >>> demirkartal/standards v1.2 (.gitignore)
+# >>> demirkartal/standards v1.3 (.gitignore)
 # Universal defaults (every package) — keep identical.
 node_modules/
 *.log
@@ -29,3 +27,5 @@ desktop.ini
 /.php-cs-fixer.cache
 /var/
 # <<< demirkartal/standards
+
+.idea/
