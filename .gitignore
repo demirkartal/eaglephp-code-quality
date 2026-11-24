@@ -15,6 +15,7 @@ desktop.ini
 # eaglephp* (Composer) package defaults — keep identical within the family.
 /vendor/
 /composer.phar
+/composer.lock
 .env
 .env.*
 !.env.example
@@ -26,5 +27,3 @@ desktop.ini
 /.php-cs-fixer.cache
 /var/
 # <<< demirkartal/standards
-
-/composer.lock
