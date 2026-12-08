@@ -1,0 +1,14 @@
+includes:
+  - ../phpstan-candidate.neon
+
+parameters:
+  # Same tree as tests/phpstan.neon, minus the fixtures that belong to another profile.
+  paths:
+    - .
+    - ../scripts
+  excludePaths:
+    - fixtures/NewStaticProbe.php
+    - fixtures/UncheckedMergeProbe.php
+    - fixtures/NextOnlyProbe.php
+    - fixtures/PintPhpdocProbe.php
+    - fixtures/CandidateProbe.php

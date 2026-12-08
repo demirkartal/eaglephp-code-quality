@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `phpstan-candidate.neon` — the profile for strict toggles we have not adopted in the baseline. It starts
+  with `featureToggles.reportNestedTooWideType` (`bleedingEdge` leaves it off; it is the only strict toggle we
+  have not taken). The file is **not** auto-loaded — `extra.phpstan.includes` stays `["phpstan.neon"]` — so a
+  consumer opts in with an explicit include and a candidate rule can never fail a build nobody agreed to.
+  Promoting a toggle into `phpstan.neon` is a **major** release.
+- `composer analyse:candidate` (the candidate profile over this package's own tree) and
+  `composer analyse:candidate-profile` (asserts the profile composes with the baseline, stays out of
+  `extra.phpstan.includes`, and that `tests/fixtures/CandidateProbe.php` is reported only under it). Both run
+  inside `composer check`.
+- `tests/phpstan-candidate*.neon` + `tests/fixtures/CandidateProbe.php` — probe/control pair proving the toggle
+  reaches PHPStan: reported with the candidate profile, accepted by the baseline.
+
+### Notes
+
+- Measured 2026-12-08 on a 617-file host package: the candidate toggle reports 5 findings, all "return type can
+  be narrowed". `checkAdvancedIsset` needs no entry — `phpstan-strict-rules`' `rules.neon` already sets it.
+
 ## [1.2.1] - 2026-12-08
 
 ### Changed

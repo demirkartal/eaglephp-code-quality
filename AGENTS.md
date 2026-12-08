@@ -12,6 +12,7 @@ agent contract: what is editable, what every consumer relies on, and how to veri
 | --- | --- | --- |
 | PHPStan Level 10 | `phpstan.neon` + the phar's `config.level10.neon` chain | Auto-loaded through `phpstan/extension-installer`; consumers set paths/baseline only |
 | PHP 8.5 forward profile | `phpstan-next.neon` | Optional sibling profile; overrides PHP version only (guarded by `composer analyse:next-profile`) |
+| Candidate rules | `phpstan-candidate.neon` | Opt-in include only — never in `extra.phpstan.includes` (guarded by `composer analyse:candidate-profile`) |
 | Pint PER profile | `pint.json` | Explicit `--config vendor/demirkartal/eaglephp-code-quality/pint.json` |
 | Rule/tooling proofs | `scripts/`, `tests/` (`assert-*.php` + `fixtures/`) | Run through `composer check` |
 
@@ -57,6 +58,8 @@ composer check                     # the only entry point — CI runs exactly th
 composer check:all                 # check + package test (the test is intentionally a no-op)
 composer analyse:extension-wiring  # extra.phpstan.includes + phar include chain + customRulesetUsed
 composer analyse:next-profile      # phpstan-next.neon: 8.5-only probe passes, 8.4 control rejects it
+composer analyse:candidate         # phpstan-candidate.neon over this package's own tree
+composer analyse:candidate-profile # candidate profile composes, stays opt-in, reaches PHPStan
 composer analyse:rules-smoke       # new.static stays active
 composer analyse:unchecked-merge   # uncheckedExceptionClasses merge stays active
 composer format:rules-smoke        # Pint PHPDoc shaping

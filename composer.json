@@ -41,6 +41,8 @@
   },
   "scripts": {
     "analyse": "phpstan analyse -c tests/phpstan.neon --no-progress --error-format=table",
+    "analyse:candidate": "phpstan analyse -c tests/phpstan-candidate.neon --no-progress --error-format=table",
+    "analyse:candidate-profile": "php tests/assert-candidate-profile.php",
     "analyse:extension-wiring": "php tests/assert-extension-wiring.php",
     "analyse:next-profile": "php tests/assert-phpstan-next-profile.php",
     "analyse:rules-smoke": "php tests/assert-new-static-rule.php",
@@ -55,6 +57,8 @@
       "@format:rules-smoke",
       "@audit:pint",
       "@analyse",
+      "@analyse:candidate",
+      "@analyse:candidate-profile",
       "@analyse:extension-wiring",
       "@analyse:next-profile",
       "@analyse:rules-smoke",

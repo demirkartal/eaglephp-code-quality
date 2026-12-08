@@ -1,0 +1,17 @@
+# Candidate profile — rules we trial before they join the shared baseline.
+#
+# NOT auto-loaded: `extra.phpstan.includes` lists `phpstan.neon` only, so
+# phpstan/extension-installer never activates this file. A consumer opts in with an explicit
+# include; `composer analyse:candidate` runs the same profile on this package's own tree.
+#
+# Promotion rule: when the ecosystem is clean on it, the toggle moves into `phpstan.neon`.
+# That is a major release — a rule a consumer did not opt into can now fail their build.
+includes:
+  - phpstan.neon
+
+parameters:
+  featureToggles:
+    # A nested type (array key, shape member) broader than what the body produces.
+    # bleedingEdge leaves this one off — it is the only strict toggle we have not adopted.
+    # (`checkAdvancedIsset` needs no entry here: phpstan-strict-rules' rules.neon already sets it.)
+    reportNestedTooWideType: true
