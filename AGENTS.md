@@ -10,7 +10,7 @@ agent contract: what is editable, what every consumer relies on, and how to veri
 
 | Surface | File | Consumer contract |
 | --- | --- | --- |
-| PHPStan Level 10 | `phpstan.neon` + `config.level10.neon` chain | Auto-loaded through `phpstan/extension-installer`; consumers set paths/baseline only |
+| PHPStan Level 10 | `phpstan.neon` + the phar's `config.level10.neon` chain | Auto-loaded through `phpstan/extension-installer`; consumers set paths/baseline only |
 | PHP 8.5 forward profile | `phpstan-next.neon` | Optional sibling profile; overrides PHP version only (guarded by `composer analyse:next-profile`) |
 | Pint PER profile | `pint.json` | Explicit `--config vendor/demirkartal/eaglephp-code-quality/pint.json` |
 | Rule/tooling proofs | `scripts/`, `tests/` (`assert-*.php` + `fixtures/`) | Run through `composer check` |
@@ -19,7 +19,7 @@ agent contract: what is editable, what every consumer relies on, and how to veri
 
 1. Do not tell a consumer to include `vendor/demirkartal/eaglephp-code-quality/phpstan.neon` manually.
 2. Do not set `customRulesetUsed: true` in a consumer; this package declares it.
-3. Do not tell a consumer to set only `parameters.level`; built-in rules come from the bundled level-10 chain.
+3. Do not tell a consumer to set only `parameters.level`; built-in rules come from the phar's level-10 chain.
 4. Pint is not auto-wired; every consumer `format` / `format:check` must pass `--config`.
 5. Consumers install from Packagist dist; do not teach path/junction wiring or sibling topology.
 6. Keep the current rule invariants: 100% type coverage, Type Perfect narrowing, exception `@throws` checks,

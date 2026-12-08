@@ -34,7 +34,7 @@ After installation, `phpstan/extension-installer` registers this package and all
 
 - Do **not** manually `include` `vendor/demirkartal/eaglephp-code-quality/phpstan.neon` — the extension installer loads the base ruleset.
 - Do **not** set `customRulesetUsed: true` in the consumer — it is declared in this package's `phpstan.neon`.
-- With `customRulesetUsed: true`, built-in level rules are loaded via `config.level10.neon` in this package; setting only `parameters.level` in a consumer config does not register those rules.
+- With `customRulesetUsed: true`, built-in level rules come from `phar://phpstan.phar/conf/config.level10.neon`, which this package's `phpstan.neon` includes; setting only `parameters.level` in a consumer config does not register those rules.
 
 ```neon
 # phpstan.neon (consumer project)
@@ -130,7 +130,7 @@ Example `composer.json` scripts (shared names — use the same in every PHP pack
 | phpstan-deprecation-rules | `^2.0` | 2.0.x |
 | type-coverage | `^2.5` | 2.5.x (e.g. 2.5.1) |
 
-Active config: [`phpstan.neon`](phpstan.neon) — `bleedingEdge`, `config.level10.neon`, `phpVersion: 80400`.
+Active config: [`phpstan.neon`](phpstan.neon) — `bleedingEdge`, `phar://phpstan.phar/conf/config.level10.neon`, `phpVersion: 80400`.
 
 The level is pinned to 10 on purpose: `config.levelmax.neon` only delegates to `level10` today and would raise
 the level silently whenever PHPStan adds a new one. CI runs `composer check`, so every rule/wiring smoke test
@@ -144,7 +144,7 @@ This package implements the [PHPStan “Want to go further?”](https://phpstan.
 | ---------------- | ------------------------------ |
 | phpstan-strict-rules | Bundled; auto-loaded via extension-installer |
 | Bleeding Edge | `bleedingEdge.neon` included in `phpstan.neon` |
-| Level 10 | `config.level10.neon` chain (not just `parameters.level`) |
+| Level 10 | `phar://phpstan.phar/conf/config.level10.neon` chain (not just `parameters.level`) |
 | Extra strict parameters | `checkUninitializedProperties`, `checkBenevolentUnionTypes`, `rememberPossiblyImpureFunctionValues: false`, array offset checks, `reportUnsafeArrayStringKeyCasting: detect`, exception checks — see table below |
 | Framework extensions | **Consumer responsibility** — install Symfony/Doctrine/Laravel PHPStan extensions in your project if needed |
 

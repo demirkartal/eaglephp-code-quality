@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Docs: the level-10 chain is named `phar://phpstan.phar/conf/config.level10.neon` (README ×3, AGENTS ×2).
+  It is PHPStan's own phar file, not a file shipped in this package — the old wording sent a reader looking
+  for `vendor/demirkartal/eaglephp-code-quality/config.level10.neon`, which does not exist.
+
 ## [1.2.0] - 2026-11-23
 
 ### Added
