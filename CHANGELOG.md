@@ -5,13 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.1] - 2026-12-08
 
 ### Changed
 
 - Docs: the level-10 chain is named `phar://phpstan.phar/conf/config.level10.neon` (README ×3, AGENTS ×2).
   It is PHPStan's own phar file, not a file shipped in this package — the old wording sent a reader looking
   for `vendor/demirkartal/eaglephp-code-quality/config.level10.neon`, which does not exist.
+- Docs: the core-stack examples now name the generation this release was verified on — PHPStan 2.4.0,
+  strict-rules 2.1.3, phpunit 2.1.8, deprecation-rules 2.0.7, extension-installer 1.4.4.
+- Verified on that generation (`composer check`, 9 steps, green): PHPStan 2.4.0 reports nothing new in this
+  package's own `tests/` + `scripts/` tree. Declared floors are unchanged (`^2.3`, `^2.1`, `^2.0`, `^1.4`) —
+  the constraints already admitted these versions, so this is a patch, not a tool-generation raise. Consumers
+  resolving PHPStan 2.4.0 should still expect the identifiers named in 1.2.0 for *their* code.
 
 ## [1.2.0] - 2026-11-23
 
