@@ -1,16 +1,20 @@
 {
   "name": "demirkartal/eaglephp-code-quality",
-  "description": "Unified PHPStan Level 10 ruleset, Pint configuration, and code quality suite for EaglePHP",
+  "description": "PHPStan Level 10 ruleset (bleeding edge, strict, deprecation, PHPUnit) and Pint preset with 100% type coverage",
   "type": "phpstan-extension",
   "license": "MIT",
   "homepage": "https://github.com/demirkartal/eaglephp-code-quality",
   "keywords": [
+    "php",
+    "static-analysis",
     "phpstan",
     "phpstan-rules",
+    "phpstan-level-10",
+    "ruleset",
+    "coding-standard",
     "pint",
     "code-quality",
-    "eaglephp",
-    "php"
+    "eaglephp"
   ],
   "authors": [
     {
