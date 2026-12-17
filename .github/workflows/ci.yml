@@ -14,8 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # 2.0.0 requires `php: ^8.5`, so an 8.4 job cannot even install. Keep one entry and add
+        # the next version here when its release exists.
         php-version:
-          - '8.4'
           - '8.5'
 
     steps:
