@@ -2,6 +2,8 @@ includes:
   - ../phpstan.neon
 
 parameters:
-  # Control run: same fixture, PHP 8.4 target — `array_first()` must be unknown here.
+  # Control run: same fixture, PHP 8.4 target pinned explicitly — `array_first()` must be unknown here.
+  # The pin is what keeps the discrimination alive now that the shared ruleset targets 8.5.
+  phpVersion: 80400
   paths:
     - fixtures/NextOnlyProbe.php

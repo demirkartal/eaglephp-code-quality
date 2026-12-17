@@ -27,7 +27,7 @@
     "source": "https://github.com/demirkartal/eaglephp-code-quality"
   },
   "require": {
-    "php": "^8.4 || ^8.5",
+    "php": "^8.5",
     "laravel/pint": "^1.32",
     "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.3",

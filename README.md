@@ -51,9 +51,9 @@ parameters:
 ./vendor/bin/phpstan analyse
 ```
 
-### PHPStan next (PHP 8.5 target)
+### PHPStan next (PHP 8.6 target)
 
-Optional forward-compat check against `phpVersion: 80500`. Include your project `phpstan.neon` (paths/baseline) plus the vendor next profile — `phpstan-next.neon` only overrides `phpVersion`, so the base ruleset is not loaded twice:
+Optional forward-compat check against `phpVersion: 80600`. Include your project `phpstan.neon` (paths/baseline) plus the vendor next profile — `phpstan-next.neon` only overrides `phpVersion`, so the base ruleset is not loaded twice:
 
 ```neon
 # phpstan.next.neon (consumer project)
@@ -137,7 +137,7 @@ Example `composer.json` scripts (shared names — use the same in every PHP pack
 
 ## Features
 
-- **PHPStan Level 10** — strict static analysis for PHP `^8.4 || ^8.5` (lowest target: `80400`).
+- **PHPStan Level 10** — strict static analysis for PHP `^8.5` (target: `80500`; the forward profile adds `80600`).
 - **100% type coverage** — native types enforced for constants, properties, parameters, and return types.
   `declare(strict_types=1)` is enforced by Pint's `declare_strict_types` fixer (type-coverage dropped its
   `declare` counter in 2.5 — the parameter is a deprecated no-op there).
@@ -158,11 +158,11 @@ Example `composer.json` scripts (shared names — use the same in every PHP pack
 | phpstan-deprecation-rules | `^2.0` | 2.0.x (e.g. 2.0.7) |
 | type-coverage | `^2.5` | 2.5.x (e.g. 2.5.1) |
 
-Active config: [`phpstan.neon`](phpstan.neon) — `bleedingEdge`, `phar://phpstan.phar/conf/config.level10.neon`, `phpVersion: 80400`.
+Active config: [`phpstan.neon`](phpstan.neon) — `bleedingEdge`, `phar://phpstan.phar/conf/config.level10.neon`, `phpVersion: 80500`.
 
 The level is pinned to 10 on purpose: `config.levelmax.neon` only delegates to `level10` today and would raise
 the level silently whenever PHPStan adds a new one. CI runs `composer check`, so every rule/wiring smoke test
-below is enforced on both PHP 8.4 and 8.5.
+below is enforced on the 8.5 ruleset and on the 8.6 next profile.
 
 ## Alignment with PHPStan “Want to go further?”
 

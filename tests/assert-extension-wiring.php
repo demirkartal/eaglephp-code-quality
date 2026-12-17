@@ -45,8 +45,8 @@ if (preg_match('/^\s*customRulesetUsed:\s*true\s*$/m', $neon) !== 1) {
     $failures[] = 'phpstan.neon must declare `customRulesetUsed: true` (the bundled level-10 chain supplies built-in rules).';
 }
 
-if (preg_match('/^\s*phpVersion:\s*80400\s*$/m', $neon) !== 1) {
-    $failures[] = 'phpstan.neon must target `phpVersion: 80400` (PHP 8.5 lives in phpstan-next.neon).';
+if (preg_match('/^\s*phpVersion:\s*80500\s*$/m', $neon) !== 1) {
+    $failures[] = 'phpstan.neon must target `phpVersion: 80500` (PHP 8.6 lives in phpstan-next.neon).';
 }
 
 if (preg_match('/^\s*level:\s*/m', $neon) === 1) {

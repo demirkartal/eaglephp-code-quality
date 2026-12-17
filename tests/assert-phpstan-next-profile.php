@@ -21,8 +21,8 @@ if (str_contains($profile, 'includes')) {
     $structural[] = 'phpstan-next.neon must not include another config (v1.0.1 regression).';
 }
 
-if (preg_match('/^\s*phpVersion:\s*80500\s*$/m', $profile) !== 1) {
-    $structural[] = 'phpstan-next.neon must set exactly `phpVersion: 80500`.';
+if (preg_match('/^\s*phpVersion:\s*80600\s*$/m', $profile) !== 1) {
+    $structural[] = 'phpstan-next.neon must set exactly `phpVersion: 80600`.';
 }
 
 if ($structural !== []) {
@@ -52,7 +52,7 @@ $run = static function (string $config) use ($phpstan): array {
 [$nextExit, $nextOutput] = $run($root . '/tests/phpstan-next-profile.neon');
 
 if ($nextExit !== 0) {
-    fwrite(STDERR, "PHP 8.5 profile rejected tests/fixtures/NextOnlyProbe.php:\n{$nextOutput}\n");
+    fwrite(STDERR, "PHP 8.6 profile rejected tests/fixtures/NextOnlyProbe.php:\n{$nextOutput}\n");
 
     exit(1);
 }

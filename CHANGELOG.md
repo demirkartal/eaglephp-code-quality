@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The file now carries the toggle only, exactly like `phpstan-next.neon`, and `analyse:candidate-profile`
   fails if an `includes` block comes back.
 
+### Changed
+
+- **BREAKING — the shared ruleset targets PHP 8.5.** `phpstan.neon` sets `phpVersion: 80500` and
+  `composer.json` requires `php: ^8.5`. A consumer still on 8.4 now sees 8.5 findings (`#[\Override]`
+  on interface properties, `curl_close()` deprecation), so this ships as a major release.
+- `phpstan-next.neon` moves to `phpVersion: 80600`; the control config pins `80400` explicitly, so
+  `analyse:next-profile` still proves the override reaches PHPStan instead of becoming a tautology.
+
 ### Notes
 
 - Measured 2026-12-08 on a 617-file host package: the candidate toggle reports 5 findings, all "return type can
