@@ -5,9 +5,11 @@ declare(strict_types=1);
 /**
  * Guards `phpstan-candidate.neon`, the profile for rules we have not adopted yet.
  *
- * Structure: it composes with `phpstan.neon` and must never be auto-loaded. A candidate rule that
- * reaches a consumer through `extra.phpstan.includes` can fail their build without an opt-in, so
- * the includes list stays exactly `["phpstan.neon"]`.
+ * Structure: it must never be auto-loaded, and it must carry **no includes of its own**. A candidate
+ * rule that reaches a consumer through `extra.phpstan.includes` can fail their build without an
+ * opt-in, so that list stays exactly `["phpstan.neon"]`. An `includes: phpstan.neon` inside the
+ * profile is just as bad: phpstan/extension-installer has already added it, and PHPStan aborts with
+ * "These files are included multiple times" (measured 2026-12-12, the README example could not run).
  *
  * Behaviour: the toggle must actually reach PHPStan. The probe fixture is reported under the
  * candidate profile and passes under the shared baseline.
@@ -21,8 +23,8 @@ $composer = json_decode((string) file_get_contents($root . '/composer.json'), tr
 
 $failures = [];
 
-if (preg_match('/^includes:\s*\R\s*-\s*phpstan\.neon\s*$/m', $profile) !== 1) {
-    $failures[] = 'phpstan-candidate.neon must include phpstan.neon (it composes with the baseline).';
+if (preg_match('/^includes\s*:/m', $profile) === 1) {
+    $failures[] = 'phpstan-candidate.neon must not include another config: extension-installer already adds phpstan.neon, so PHPStan sees bleedingEdge/level10 twice.';
 }
 
 if (preg_match('/^\s+reportNestedTooWideType:\s*true\s*$/m', $profile) !== 1) {
@@ -79,4 +81,4 @@ if ($controlExit !== 0) {
     exit(1);
 }
 
-echo "phpstan-candidate.neon composes with the baseline, stays opt-in and reaches PHPStan.\n";
+echo "phpstan-candidate.neon carries no includes, stays opt-in and reaches PHPStan.\n";

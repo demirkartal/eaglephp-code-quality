@@ -90,8 +90,12 @@ because a rule nobody opted into can then fail a build.
 
 `checkAdvancedIsset` needs no entry: `phpstan-strict-rules`' `rules.neon` already sets it.
 
+The candidate file carries **no** `includes` of its own — `phpstan/extension-installer` has already added
+`phpstan.neon`, and PHPStan aborts with `These files are included multiple times` when `bleedingEdge` /
+`level10` arrive twice. Include it *next to* your own config, never instead of it.
+
 `composer analyse:candidate` runs the profile over this package's own tree, and
-`composer analyse:candidate-profile` asserts the wiring: it composes with the baseline, stays out of
+`composer analyse:candidate-profile` asserts the wiring: no includes of its own, stays out of
 `extra.phpstan.includes`, and the probe fixture is reported only under the candidate profile.
 
 ### Laravel Pint

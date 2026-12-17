@@ -21,6 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tests/phpstan-candidate*.neon` + `tests/fixtures/CandidateProbe.php` — probe/control pair proving the toggle
   reaches PHPStan: reported with the candidate profile, accepted by the baseline.
 
+### Fixed
+
+- `phpstan-candidate.neon` no longer includes `phpstan.neon`. With `phpstan/extension-installer` — the
+  documented default — that include made PHPStan abort with `These files are included multiple times:
+  bleedingEdge.neon, config.level10.neon …` (exit 1), so the README's own opt-in example could not run.
+  The file now carries the toggle only, exactly like `phpstan-next.neon`, and `analyse:candidate-profile`
+  fails if an `includes` block comes back.
+
 ### Notes
 
 - Measured 2026-12-08 on a 617-file host package: the candidate toggle reports 5 findings, all "return type can

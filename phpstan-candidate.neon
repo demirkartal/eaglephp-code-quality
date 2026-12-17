@@ -2,13 +2,15 @@
 #
 # NOT auto-loaded: `extra.phpstan.includes` lists `phpstan.neon` only, so
 # phpstan/extension-installer never activates this file. A consumer opts in with an explicit
-# include; `composer analyse:candidate` runs the same profile on this package's own tree.
+# include next to its own config; `composer analyse:candidate` runs the same profile on this
+# package's own tree.
+#
+# This file must **not** include `phpstan.neon`. phpstan/extension-installer has already added it,
+# and PHPStan aborts when bleedingEdge/level10 arrive twice ("These files are included multiple
+# times"). `phpstan-next.neon` has the same shape for the same reason.
 #
 # Promotion rule: when the ecosystem is clean on it, the toggle moves into `phpstan.neon`.
 # That is a major release — a rule a consumer did not opt into can now fail their build.
-includes:
-  - phpstan.neon
-
 parameters:
   featureToggles:
     # A nested type (array key, shape member) broader than what the body produces.
