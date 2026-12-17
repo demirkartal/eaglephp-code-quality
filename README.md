@@ -131,7 +131,7 @@ Example `composer.json` scripts (shared names — use the same in every PHP pack
 
 | Tool | Constraint | Resolves to (stable) |
 | ------ | ------------ | --------------------- |
-| PHP | `^8.4 \|\| ^8.5` | — |
+| PHP | `^8.5` | — |
 | PHPStan | `^2.3` | 2.3.x+ (e.g. 2.4.0) |
 | Laravel Pint | `^1.32` | 1.32.x+ (e.g. 1.32.3) |
 | extension-installer | `^1.4` | 1.4.x (e.g. 1.4.4) |

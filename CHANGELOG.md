@@ -5,47 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Added
-
-- `phpstan-candidate.neon` — the profile for strict toggles we have not adopted in the baseline. It starts
-  with `featureToggles.reportNestedTooWideType` (`bleedingEdge` leaves it off; it is the only strict toggle we
-  have not taken). The file is **not** auto-loaded — `extra.phpstan.includes` stays `["phpstan.neon"]` — so a
-  consumer opts in with an explicit include and a candidate rule can never fail a build nobody agreed to.
-  Promoting a toggle into `phpstan.neon` is a **major** release.
-- `composer analyse:candidate` (the candidate profile over this package's own tree) and
-  `composer analyse:candidate-profile` (asserts the profile composes with the baseline, stays out of
-  `extra.phpstan.includes`, and that `tests/fixtures/CandidateProbe.php` is reported only under it). Both run
-  inside `composer check`.
-- `tests/phpstan-candidate*.neon` + `tests/fixtures/CandidateProbe.php` — probe/control pair proving the toggle
-  reaches PHPStan: reported with the candidate profile, accepted by the baseline.
-
-### Fixed
-
-- `phpstan-candidate.neon` no longer includes `phpstan.neon`. With `phpstan/extension-installer` — the
-  documented default — that include made PHPStan abort with `These files are included multiple times:
-  bleedingEdge.neon, config.level10.neon …` (exit 1), so the README's own opt-in example could not run.
-  The file now carries the toggle only, exactly like `phpstan-next.neon`, and `analyse:candidate-profile`
-  fails if an `includes` block comes back.
+## [2.0.0] - 2026-12-12
 
 ### Changed
 
 - **BREAKING — the shared ruleset targets PHP 8.5.** `phpstan.neon` sets `phpVersion: 80500` and
-  `composer.json` requires `php: ^8.5`. A consumer still on 8.4 now sees 8.5 findings (`#[\Override]`
+  `composer.json` requires `php: ^8.5`. A consumer still on 8.4 now sees 8.5 findings (`#[Override]`
   on interface properties, `curl_close()` deprecation), so this ships as a major release.
+- **`reportNestedTooWideType` is now part of the baseline.** `bleedingEdge` leaves that toggle off; from
+  2.0.0 a nested type (array key, shape member) declared broader than the body produces is an error.
+  Measured before enabling it across five packages: **18 findings**, all "return type can be narrowed" —
+  two of them dead fields (`EnvironmentConfigRedactor::toDisplayRows()`'s always-`null` `local`,
+  `ReadinessProbe::checkOpcache()`'s always-`true` `ok`). With the rule on, all five packages are clean.
 - `phpstan-next.neon` moves to `phpVersion: 80600`; the control config pins `80400` explicitly, so
   `analyse:next-profile` still proves the override reaches PHPStan instead of becoming a tautology.
-- **`reportNestedTooWideType` is now part of the baseline**, promoted out of the candidate profile (which is
-  deleted along with its probe/control fixtures, `phpstan-candidate.neon`, `analyse:candidate` and
-  `analyse:candidate-profile`). Measured before the promotion across five packages: **18 findings**, all
-  "return type can be narrowed" — two of them dead fields (`toDisplayRows()`'s always-`null` `local`,
-  `checkOpcache()`'s always-`true` `ok`). The ecosystem is clean with the toggle on, so it ships enabled.
 
 ### Notes
 
-- Measured 2026-12-08 on a 617-file host package: the candidate toggle reports 5 findings, all "return type can
-  be narrowed". `checkAdvancedIsset` needs no entry — `phpstan-strict-rules`' `rules.neon` already sets it.
+- `checkAdvancedIsset` needs no entry in `featureToggles`: `phpstan-strict-rules`' `rules.neon` already
+  sets it.
 
 ## [1.2.1] - 2026-12-08
 
@@ -161,6 +139,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Composer `phpstan-extension` registration via `phpstan/extension-installer`.
 - CI workflow: Composer validate, PHPStan integration fixture, Pint config check (PHP 8.4 and 8.5).
 
+[2.0.0]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v2.0.0
 [1.2.0]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.2.0
 [1.1.0]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.1.0
 [1.0.5]: https://github.com/demirkartal/eaglephp-code-quality/releases/tag/v1.0.5
