@@ -6,6 +6,12 @@ parameters:
   customRulesetUsed: true
   phpVersion: 80500
 
+  # Promoted from the candidate profile in 2.0.0 (the last strict toggle bleedingEdge leaves off).
+  # A nested type (array key, shape member) declared broader than the body produces is now an error,
+  # which is what surfaced the dead `local` column and the always-true `ok` flag.
+  featureToggles:
+    reportNestedTooWideType: true
+
   # Enforce 100% strict type coverage across codebase.
   # `declare` coverage was removed from type-coverage 2.5 (deprecated no-op);
   # `declare(strict_types=1)` is enforced by Pint's `declare_strict_types` fixer instead.

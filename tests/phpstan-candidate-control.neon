@@ -1,7 +1,0 @@
-includes:
-  - ../phpstan.neon
-
-parameters:
-  # Control run: same fixture, candidate knobs off — the probe must pass here.
-  paths:
-    - fixtures/CandidateProbe.php

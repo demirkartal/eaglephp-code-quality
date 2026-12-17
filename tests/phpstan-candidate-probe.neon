@@ -1,7 +1,0 @@
-includes:
-  - ../phpstan.neon
-  - ../phpstan-candidate.neon
-
-parameters:
-  paths:
-    - fixtures/CandidateProbe.php

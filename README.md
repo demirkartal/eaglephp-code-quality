@@ -70,33 +70,15 @@ This package proves the profile itself with `composer analyse:next-profile`: an 
 must pass under `phpstan-next.neon` and must be rejected as unknown by the PHP 8.4 control config, so a dropped
 or re-included profile fails here first.
 
-### PHPStan candidate (rules not adopted yet)
+### `reportNestedTooWideType` (adopted in 2.0.0)
 
-`phpstan-candidate.neon` holds the strict toggles we have **not** made part of the baseline. It is not
-auto-loaded (`extra.phpstan.includes` lists `phpstan.neon` only), so it cannot fail a consumer build
-unless you ask for it:
-
-```neon
-# Consumer phpstan.neon — trial the candidate rules on your own code
-includes:
-  - vendor/demirkartal/eaglephp-code-quality/phpstan-candidate.neon
-```
-
-Today it enables `featureToggles.reportNestedTooWideType` — a nested type (array key, shape member)
-declared broader than the body produces. `bleedingEdge` leaves it off and it is the only strict toggle
-we have not adopted; measured 2026-12-08 on a 617-file host package: 5 findings, all "return type can be
-narrowed". When the ecosystem is clean on it the toggle moves into `phpstan.neon` — a **major** release,
-because a rule nobody opted into can then fail a build.
+`bleedingEdge` leaves this toggle off, so 2.0.0 turns it on in `phpstan.neon`: a nested type (array key,
+shape member) declared broader than the body produces is now an error. Measured before the promotion
+across five packages: **18 findings**, all "return type can be narrowed" — and two of them were dead
+fields (`EnvironmentConfigRedactor`'s always-`null` `local`, `ReadinessProbe::checkOpcache()`'s
+always-`true` `ok`), which is exactly the drift this toggle exists to surface.
 
 `checkAdvancedIsset` needs no entry: `phpstan-strict-rules`' `rules.neon` already sets it.
-
-The candidate file carries **no** `includes` of its own — `phpstan/extension-installer` has already added
-`phpstan.neon`, and PHPStan aborts with `These files are included multiple times` when `bleedingEdge` /
-`level10` arrive twice. Include it *next to* your own config, never instead of it.
-
-`composer analyse:candidate` runs the profile over this package's own tree, and
-`composer analyse:candidate-profile` asserts the wiring: no includes of its own, stays out of
-`extra.phpstan.includes`, and the probe fixture is reported only under the candidate profile.
 
 ### Laravel Pint
 

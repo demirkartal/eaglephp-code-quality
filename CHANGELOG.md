@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on interface properties, `curl_close()` deprecation), so this ships as a major release.
 - `phpstan-next.neon` moves to `phpVersion: 80600`; the control config pins `80400` explicitly, so
   `analyse:next-profile` still proves the override reaches PHPStan instead of becoming a tautology.
+- **`reportNestedTooWideType` is now part of the baseline**, promoted out of the candidate profile (which is
+  deleted along with its probe/control fixtures, `phpstan-candidate.neon`, `analyse:candidate` and
+  `analyse:candidate-profile`). Measured before the promotion across five packages: **18 findings**, all
+  "return type can be narrowed" — two of them dead fields (`toDisplayRows()`'s always-`null` `local`,
+  `checkOpcache()`'s always-`true` `ok`). The ecosystem is clean with the toggle on, so it ships enabled.
 
 ### Notes
 
